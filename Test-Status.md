@@ -63,6 +63,67 @@ Q1. 실행되는가?
 └────────────────────────────────────────────┘
 ```
 
+## 프레임워크별 매핑
+
+### JavaScript/TypeScript (Jest, Vitest, Playwright)
+
+| 프레임워크 표현 | status | modifier |
+|----------------|--------|----------|
+| `test()`, `it()` | active | - |
+| `test.skip()`, `it.skip()` | skipped | skip |
+| `xit()`, `xdescribe()` | skipped | xit, xdescribe |
+| `test.todo()` | todo | todo |
+| `test.only()`, `it.only()` | focused | only |
+| `fit()`, `fdescribe()` | focused | fit, fdescribe |
+| `test.failing()` (Vitest) | xfail | failing |
+| `test.fixme()` (Playwright) | skipped | fixme |
+
+### Python (pytest, unittest)
+
+| 프레임워크 표현 | status | modifier |
+|----------------|--------|----------|
+| `def test_*()` | active | - |
+| `@pytest.mark.skip` | skipped | skip |
+| `@pytest.mark.skipif` | skipped | skipif |
+| `@pytest.mark.xfail` | xfail | xfail |
+| `@unittest.skip` | skipped | skip |
+| `@unittest.expectedFailure` | xfail | expectedFailure |
+
+### Go (testing)
+
+| 프레임워크 표현 | status | modifier |
+|----------------|--------|----------|
+| `func Test*()` | active | - |
+| `t.Skip()` | skipped | skip |
+
+### Ruby (RSpec)
+
+| 프레임워크 표현 | status | modifier |
+|----------------|--------|----------|
+| `it "..."` | active | - |
+| `skip`, `xit` | skipped | skip, xit |
+| `pending` | xfail | pending |
+| `fit`, `fdescribe` | focused | fit, fdescribe |
+
+> ⚠️ RSpec의 `pending`은 실행됨 (다른 프레임워크의 pending과 다름)
+
+### Java/Kotlin (JUnit, Kotest)
+
+| 프레임워크 표현 | status | modifier |
+|----------------|--------|----------|
+| `@Test` | active | - |
+| `@Ignore` (JUnit 4) | skipped | Ignore |
+| `@Disabled` (JUnit 5) | skipped | Disabled |
+| `f:test` (Kotest) | focused | focused |
+
+### Rust
+
+| 프레임워크 표현 | status | modifier |
+|----------------|--------|----------|
+| `#[test]` | active | - |
+| `#[ignore]` | skipped | ignore |
+| `#[should_panic]` | xfail | should_panic |
+
 ## modifier 필드의 역할
 
 | 역할 | 설명 |
